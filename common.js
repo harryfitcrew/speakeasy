@@ -34,7 +34,7 @@
   }
 
   var MESSAGES = {
-    NOT_CONFIGURED: 'The app is not connected yet. Add the Web app URL to js/config.js.',
+    NOT_CONFIGURED: 'The app is not connected yet. Add the Web app URL to config.js.',
     NETWORK: "Can't reach the bar right now. Check your signal and try again.",
     SERVER: 'Something went wrong at the bar. Try again in a moment.',
     BUSY: 'The bar is busy. Try again in a moment.',
@@ -303,6 +303,11 @@
       '<text class="axis" x="' + (padL - 6) + '" y="' + (padT + plotH + 4) + '" text-anchor="end">0</text>';
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="timebars" role="img" aria-label="' + esc(opts.label || 'Orders over time') + '">' + grid + bars + '</svg>' +
       '<p class="chart-note">Orders per ' + (slot / 60e3) + ' minutes</p>';
+  }
+
+  // Register the install helper so phones offer 'Install app' / 'Add to Home Screen'.
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* fine without it */ }); });
   }
 
   window.Speakeasy = {
