@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f3ea">
+  <meta name="robots" content="noindex">
+  <title>Bar phone · Steamboat's Speakeasy</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛎️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap wide">
+
+    <section id="scrPin">
+      <div class="brand">
+        <h1 class="title" data-bar-name>Steamboat's Speakeasy</h1>
+        <p class="tagline">Behind the bar</p>
+      </div>
+      <div class="card">
+        <label class="field" for="pinInput">Bar PIN</label>
+        <input id="pinInput" class="code-input" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+        <p class="error" id="pinError"></p>
+        <button class="btn primary block" id="pinGo">Unlock</button>
+        <p class="hint center" style="margin-top:12px">The PIN is in the Settings tab of your Google Sheet.</p>
+      </div>
+    </section>
+
+    <section id="scrBar" hidden>
+      <div class="brand" style="padding-top:4px"><h1 class="title small" data-bar-name>Steamboat's Speakeasy</h1></div>
+      <button class="sound-off" id="soundBtn" hidden>🔇 Sound is off. Tap here to turn on order alerts.</button>
+
+      <!-- No lobby open -->
+      <div id="noLobby" hidden>
+        <div class="card">
+          <h2>The bar is closed</h2>
+          <label class="field" for="lobbyNameInput">Name for tonight (optional)</label>
+          <input id="lobbyNameInput" type="text" maxlength="40" placeholder="e.g. Friday drinks">
+          <p class="error" id="openError"></p>
+          <button class="btn primary block" id="openBtn">🍸 Open the bar</button>
+        </div>
+        <div class="card" id="lastLobby" hidden></div>
+      </div>
+
+      <!-- Lobby open -->
+      <div id="lobbyView" hidden>
+        <div class="bar-head">
+          <div>
+            <div class="night" id="lobbyTitle"></div>
+            <div class="code">Code <b id="lobbyCode"></b> · <span id="guestCount"></span></div>
+          </div>
+          <div class="hint" id="syncNote" style="font-size:12px;text-align:right"></div>
+        </div>
+        <div class="tool-row">
+          <a class="btn" id="signBtn" target="_blank" rel="noopener"><span class="ti">🪧</span>Sign</a>
+          <button class="btn" id="msgBtn"><span class="ti">📣</span>Message</button>
+          <button class="btn" id="stockBtn"><span class="ti">📦</span>Stock</button>
+          <button class="btn" id="statsBtn"><span class="ti">📊</span>Stats</button>
+          <button class="btn" id="closeBtn"><span class="ti">🔒</span>Close</button>
+        </div>
+        <div id="currentMsg"></div>
+        <div id="rejoins"></div>
+        <h2 class="section-title" style="margin-top:18px">Queue <span id="queueCount" class="count-badge"></span></h2>
+        <div id="queue"></div>
+        <h2 class="section-title" style="margin-top:24px">Recently finished</h2>
+        <div id="recent"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="undo-bar" id="undoBar" hidden><span id="undoText"></span><button class="btn small gold" id="undoBtn">Undo</button></div>
+
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" style="max-width:760px"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/stats-view.js"></script>
+  <script src="js/bar.js"></script>
+</body>
+</html>

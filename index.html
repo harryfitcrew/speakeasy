@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f3ea">
+  <title>Steamboat's Speakeasy</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap" id="app">
+
+    <!-- Loading -->
+    <section id="scrLoading">
+      <div class="brand"><h1 class="title" data-bar-name>Steamboat's Speakeasy</h1></div>
+      <div class="spinner" aria-label="Loading"></div>
+    </section>
+
+    <!-- Enter a code (when someone opens the site without scanning) -->
+    <section id="scrCode" hidden>
+      <div class="brand">
+        <h1 class="title" data-bar-name>Steamboat's Speakeasy</h1>
+        <p class="tagline">Welcome</p>
+      </div>
+      <div class="card">
+        <label class="field" for="codeInput">Enter the 4 letter code from the sign</label>
+        <input id="codeInput" class="code-input" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <p class="error" id="codeError"></p>
+        <button class="btn primary block" id="codeGo">Find the bar</button>
+      </div>
+    </section>
+
+    <!-- Join -->
+    <section id="scrJoin" hidden>
+      <div class="brand">
+        <h1 class="title" data-bar-name>Steamboat's Speakeasy</h1>
+        <p class="tagline" id="joinLobbyName">Tonight</p>
+      </div>
+      <div class="card">
+        <label class="field" for="nameInput">Your name</label>
+        <input id="nameInput" type="text" maxlength="20" autocomplete="given-name" placeholder="e.g. Alex">
+        <p class="opt-label">Pick your emoji</p>
+        <div class="emoji-grid" id="emojiGrid"></div>
+        <p class="error" id="joinError"></p>
+        <div id="takenBox" hidden>
+          <p class="hint">If that's you on a new phone, the bar can reconnect you so your drinks stay together.</p>
+          <div class="btn-row">
+            <button class="btn gold" id="rejoinBtn">That's me, reconnect</button>
+          </div>
+          <p class="hint">Otherwise, choose a different name.</p>
+        </div>
+        <button class="btn primary block" id="joinBtn" style="margin-top:14px">Join the bar</button>
+      </div>
+    </section>
+
+    <!-- Waiting for the bar to approve a reconnect -->
+    <section id="scrWait" hidden>
+      <div class="brand"><h1 class="title" data-bar-name>Steamboat's Speakeasy</h1></div>
+      <div class="card center">
+        <h2>Reconnecting</h2>
+        <p>Ask the bar to approve <b id="waitName"></b> on this phone.</p>
+        <div class="spinner"></div>
+        <p class="hint">This page will update by itself.</p>
+        <button class="btn ghost" id="waitCancel">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Main app -->
+    <section id="scrApp" hidden>
+      <div class="topbar">
+        <span class="me-chip"><span class="em" id="meEmoji"></span><span id="meName"></span></span>
+        <span class="lobby-chip"><span id="lobbyName"></span><br>Code <b id="lobbyCode"></b></span>
+      </div>
+      <div id="msgBanner"></div>
+
+      <div id="paneOrder">
+        <div class="brand" style="padding-top:8px"><h1 class="title small" data-bar-name>Steamboat's Speakeasy</h1></div>
+        <button class="build-cta" id="buildBtn">
+          <span class="em">🧪</span>
+          <span><span class="nm">Build your own</span><br><span class="ds">Pick a spirit and mixer, single or double, tall or short</span></span>
+        </button>
+        <div class="cat-chips" id="catChips"></div>
+        <div class="drinks" id="drinkList"></div>
+      </div>
+
+      <div id="paneMine" hidden>
+        <div class="mini-stats" id="myStats"></div>
+        <div id="myOrders"></div>
+        <p class="center" style="margin-top:28px"><button class="btn ghost small" id="leaveBtn">Not you? Leave this bar</button></p>
+      </div>
+
+      <div id="paneStats" hidden>
+        <div class="toggle" id="statsToggle">
+          <button data-mode="tonight" class="on">Tonight</button>
+          <button data-mode="all">All time</button>
+        </div>
+        <div id="statsBody"><div class="spinner"></div></div>
+      </div>
+    </section>
+
+    <!-- Bar closed: recap -->
+    <section id="scrClosed" hidden>
+      <div class="brand">
+        <h1 class="title" data-bar-name>Steamboat's Speakeasy</h1>
+        <p class="tagline">That's last orders</p>
+      </div>
+      <div id="recap"></div>
+      <div class="toggle" id="closedToggle">
+        <button data-mode="tonight" class="on">The night</button>
+        <button data-mode="all">All time</button>
+      </div>
+      <div id="closedStats"></div>
+      <p class="center" style="margin-top:24px"><button class="btn ghost small" id="closedLeave">Leave this bar</button></p>
+    </section>
+  </main>
+
+  <nav class="tabs" id="tabs" hidden>
+    <button data-tab="order" class="on"><span class="ti">🍸</span>Order</button>
+    <button data-tab="mine"><span class="ti">🧾</span>My Orders<span class="dot" id="mineDot" hidden></span></button>
+    <button data-tab="stats"><span class="ti">📊</span>Stats</button>
+  </nav>
+
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/stats-view.js"></script>
+  <script src="js/guest.js"></script>
+</body>
+</html>
